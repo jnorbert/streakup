@@ -1,0 +1,66 @@
+:root {
+  --brand: #7655E8;
+  --brand-2: #5638D2;
+  --streak: #FF7A3A;
+  --bg: #F4F2FA;
+  --surface: #FFFFFF;
+  --text: #1B1830;
+  --muted: #5F5B73;
+  --line: #E4E0F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #9A7EF2;
+    --bg: #121019;
+    --surface: #1D1A28;
+    --text: #F1EFF8;
+    --muted: #A9A4BD;
+    --line: #2E2A3D;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--brand); }
+.hero {
+  background: linear-gradient(160deg, #8C6CFA, var(--brand-2));
+  color: #fff;
+  text-align: center;
+  padding: 48px 16px 40px;
+}
+.hero img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 32px rgba(30, 10, 90, .35); }
+.hero h1 { margin: 16px 0 4px; font-size: 34px; line-height: 1.2; }
+.hero p { margin: 0; opacity: .9; }
+nav.top { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+nav.top a, .lang button {
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.16);
+  border: 0; cursor: pointer; font-family: inherit;
+}
+nav.top a[aria-current="page"], .lang button[aria-pressed="true"] { background: #fff; color: var(--brand-2); }
+.lang { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 20px 22px; margin: 16px 0;
+}
+h2 { font-size: 24px; margin: 28px 0 8px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+.card p { margin: 6px 0 0; color: var(--muted); }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+.contact { text-align: center; }
+.contact a.button {
+  display: inline-block; margin-top: 10px; padding: 12px 22px; border-radius: 999px;
+  background: var(--brand); color: #fff; text-decoration: none; font-weight: 700;
+}
+.meta { color: var(--muted); font-size: 15px; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 16px 40px; }
+[lang-section] { display: none; }
+html:not(.js) [lang-section] { display: block; }
+[lang-section].active { display: block; }
